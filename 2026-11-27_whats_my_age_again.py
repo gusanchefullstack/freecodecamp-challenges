@@ -29,10 +29,26 @@ Examples / tests:
 
 def calculate_age(birthday):
     """Return the age (int) on 2025-11-27 for a birthday string 'YYYY-MM-DD'."""
-    pass
-
+    base_year = 2025
+    base_month = 11
+    base_day = 27
+    
+    (year, month, day) = birthday.split("-")
+    iyear = int(year)
+    imonth = int(month)
+    iday = int(day)
+    years_lived = None
+    if iyear <= base_year:
+        if imonth <= base_month and iday <= base_day:
+            years_lived = base_year - iyear
+        elif imonth <= base_month and iday > base_day:
+            years_lived = base_year - iyear - 1
+        elif imonth > base_month:
+            years_lived = base_year - iyear - 1
+    return years_lived
 
 if __name__ == "__main__":
+    # calculate_age("2020-12-28")
     tests = [
         ("2000-11-20", 25),
         ("2000-12-01", 24),
